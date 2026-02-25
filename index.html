@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Quest</title>
+    <style>
+        body { font-family: 'Arial', sans-serif; background-color: #fff0f3; text-align: center; padding: 20px; color: #444; }
+        .card { background: white; max-width: 450px; margin: 20px auto; padding: 30px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.1); }
+        img { width: 100%; border-radius: 15px; margin-bottom: 20px; height: 300px; object-fit: cover; }
+        .hidden { display: none; }
+        input { width: 80%; padding: 12px; margin: 10px 0; border: 2px solid #ffd1dc; border-radius: 10px; font-size: 16px; }
+        button { background: #ff4d6d; color: white; border: none; padding: 12px 25px; border-radius: 10px; font-weight: bold; cursor: pointer; font-size: 16px; transition: 0.3s; }
+        button:hover { background: #c9184a; transform: scale(1.05); }
+        h2 { color: #ff4d6d; }
+    </style>
+</head>
+<body>
+
+    <div id="step1" class="card">
+        <h2>Checkpoint 1: The First Step</h2>
+        <img src="photo1.jpeg"> <p>Where were we sitting while this photo was being clicked?</p>
+        <input type="text" id="ans1" placeholder="Type the place name...">
+        <br><button onclick="check(1, 'Juice Arena')">Check Answer</button> 
+        </div>
+
+    <div id="step2" class="card hidden">
+        <h2>Checkpoint 2: Looking Back</h2>
+        <img src="photo2.jpeg"> <p>Do you remember the date? dd/mm/yyyy</p>
+        <input type="text" id="ans2" placeholder="Your guess...">
+        <br><button onclick="check(2, '16/06/2025')">Unlock Next</button>
+        </div>
+
+    <div id="final" class="card hidden">
+        <h1 style="color: #ff4d6d;">Happy Birthday! ❤️</h1>
+        <img src="final.jpeg"> <p>You solved the puzzle to my heart sweety! I'm so lucky to have you in my life & I LOVE YOU RADHUUU.</p>
+        <p><i>- Your VIDHU KUTTAN</i></p>
+    </div>
+
+    <script>
+        function check(step, correct) {
+            let input = document.getElementById('ans' + step).value.trim().toLowerCase();
+            if (input === correct.toLowerCase()) {
+                document.getElementById('step' + step).classList.add('hidden');
+                if (step === 1) document.getElementById('step2').classList.remove('hidden');
+                else document.getElementById('final').classList.remove('hidden');
+            } else {
+                alert("Almost! Try thinking back to that day...");
+            }
+        }
+    </script>
+</body>
+</html>
